@@ -6,10 +6,10 @@ const demoTeams = {
 };
 const demoSides = Object.keys(demoTeams);
 const demoActions = {
-  make2: { label: '2PT Made', points: 2, stats: ['fgm', 'fga'], fieldGoal: true },
-  miss2: { label: '2PT Missed', points: 0, stats: ['fga'], fieldGoal: true },
-  make3: { label: '3PT Made', points: 3, stats: ['fgm', 'fga', 'tpm', 'tpa'], fieldGoal: true },
-  miss3: { label: '3PT Missed', points: 0, stats: ['fga', 'tpa'], fieldGoal: true },
+  make2: { label: '2PT Made', points: 2, stats: ['fgm', 'fga'] },
+  miss2: { label: '2PT Missed', points: 0, stats: ['fga'] },
+  make3: { label: '3PT Made', points: 3, stats: ['fgm', 'fga', 'tpm', 'tpa'] },
+  miss3: { label: '3PT Missed', points: 0, stats: ['fga', 'tpa'] },
   makeFT: { label: 'FT Made', points: 1, stats: ['ftm', 'fta'] },
   missFT: { label: 'FT Missed', points: 0, stats: ['fta'] },
   oreb: { label: 'Offensive Rebound', points: 0, stats: ['oreb'] },
@@ -82,14 +82,13 @@ function substitute(game, side, outgoing, incoming) {
   return true;
 }
 
-function recordPlay(game, side, number, key, now, location) {
+function recordPlay(game, side, number, key, now) {
   const action = demoActions[key];
   if (!action || !demoSides.includes(side)) return false;
   if (number !== null && !game.lineups[side].includes(number)) return false;
   const [clock, tenth] = clockParts(remainingTime(game, now));
   game.plays.push({
-    side, number, key, period: game.period, clock: clock + '.' + tenth,
-    location: action.fieldGoal ? location : null
+    side, number, key, period: game.period, clock: clock + '.' + tenth
   });
   game.redo = [];
   return true;
@@ -126,7 +125,6 @@ function initializeDemo() {
   let game = createDemo();
   let selection = null;
   let subs = null;
-  let shotLocation = null;
 
   function announce(message) {
     el('demo-status').textContent = message;
@@ -234,24 +232,11 @@ function initializeDemo() {
     el('redo-play').disabled = game.redo.length === 0;
   }
 
-  function renderCourt() {
-    const visibleSide = el('shot-filter').value;
-    const markers = game.plays.filter((play) => play.location && (visibleSide === 'all' || play.side === visibleSide)).map((play) => {
-      const result = demoActions[play.key].points ? 'made' : 'missed';
-      return '<span class="demo-shot-marker ' + result + ' ' + play.side + '" style="left:' + play.location.x + '%;top:' + play.location.y + '%"></span>';
-    });
-    if (shotLocation) markers.push('<span class="demo-shot-marker pending" style="left:' + shotLocation.x + '%;top:' + shotLocation.y + '%"></span>');
-    el('shot-markers').innerHTML = markers.join('');
-    el('clear-shot').disabled = !shotLocation;
-    el('shot-status').textContent = shotLocation ? 'Location selected. Record a 2PT or 3PT attempt.' : 'Select the court to add a location, or record a shot without one.';
-  }
-
   function refreshStats() {
     const stats = computeBox(game);
     fillScoreboard(stats);
     renderPlays();
     renderBox(stats);
-    renderCourt();
   }
 
   function renderSubstitutions() {
@@ -276,7 +261,6 @@ function initializeDemo() {
   function reset(format) {
     game = createDemo(format);
     selection = null;
-    shotLocation = null;
     el('demo-format').value = format;
     renderTeams();
     refreshStats();
@@ -318,8 +302,7 @@ function initializeDemo() {
     } else if (button.matches('[data-action]') && selection?.side === side) {
       const key = button.dataset.action;
       const number = selection.number;
-      if (!recordPlay(game, side, number, key, performance.now(), shotLocation)) return;
-      if (demoActions[key].fieldGoal) shotLocation = null;
+      if (!recordPlay(game, side, number, key, performance.now())) return;
       selection = null;
       renderTeams();
       const selector = number === null ? '[data-team-play]' : '[data-player="' + number + '"]';
@@ -432,21 +415,6 @@ function initializeDemo() {
     if (el('redo-play').disabled) el('undo-play').focus();
     announce('Play restored.');
   });
-  el('court').addEventListener('click', (event) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const percent = (value, start, size) => Math.max(0, Math.min(100, (value - start) / size * 100));
-    shotLocation = event.detail === 0 ? { x: 50, y: 50 } : {
-      x: percent(event.clientX, bounds.left, bounds.width), y: percent(event.clientY, bounds.top, bounds.height)
-    };
-    renderCourt();
-  });
-  el('clear-shot').addEventListener('click', () => {
-    shotLocation = null;
-    renderCourt();
-    el('court').focus();
-  });
-  el('shot-filter').addEventListener('change', renderCourt);
-
   renderTeams();
   refreshStats();
   updateClock();
