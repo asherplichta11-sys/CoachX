@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try the CoachX Stats Program with a live basketball clock, fictional lineups, and player box scores.">
+<title>Stats Program Demo | CoachX</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="coachx-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body id="top">
+<header class="wrap header">
+<a class="brand" href="index.html" aria-label="CoachX home"><img src="coachx-wordmark.jpg" width="340" height="71" alt=""></a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="work.html">Our Work</a><a href="packages.html">Packages</a><a href="demo.html" aria-current="page">Demo</a><a href="index.html#plan" id="plan-link">Plan a site</a></nav>
+</header>
+<main class="wrap stats-demo" id="demo">
+<div class="demo-intro">
+<h1>Stats Program Demo</h1>
+<p>Start the clock, select a player, and record a play. All teams and players are fictional, and the demo starts fresh when you reload.</p>
+</div>
+<section class="demo-scoreboard" aria-label="Live scoreboard">
+<div class="demo-team-score">
+<p>Home · Harbor</p>
+<strong id="home-score">0</strong>
+<span id="home-fouls">0 Team Fouls</span>
+<button type="button" data-possession="home" aria-pressed="false">Possession</button>
+</div>
+<div class="demo-clock">
+<p id="demo-period">Q1</p>
+<output id="demo-clock" aria-label="Time remaining" aria-live="off">8:00.0</output>
+<div class="demo-controls">
+<button class="demo-primary" type="button" id="toggle-clock">Start Clock</button>
+<button type="button" id="edit-clock">Edit Clock</button>
+</div>
+<div class="demo-controls">
+<button type="button" id="previous-period">Previous Period</button>
+<button type="button" id="next-period">Next Period</button>
+<button type="button" id="reset-clock">Reset Clock</button>
+</div>
+</div>
+<div class="demo-team-score">
+<p>Away · Summit</p>
+<strong id="away-score">0</strong>
+<span id="away-fouls">0 Team Fouls</span>
+<button type="button" data-possession="away" aria-pressed="false">Possession</button>
+</div>
+</section>
+<div class="demo-toolbar">
+<label for="demo-format">Game Format
+<select id="demo-format">
+<option value="game">Four 8-Minute Quarters</option>
+<option value="practice">Two 20-Minute Halves</option>
+</select>
+</label>
+<button type="button" id="reset-game">Reset Demo</button>
+</div>
+<div class="demo-scroll" tabindex="0" role="region" aria-label="Score by period">
+<table class="demo-table demo-line-score"><caption>Line Score</caption><thead id="line-head"></thead><tbody id="line-body"></tbody></table>
+</div>
+<p class="demo-status" id="demo-status" role="status"></p>
+<section class="demo-team-panels" aria-label="Lineups and play entry" id="team-panels"></section>
+<section class="demo-panel demo-shot-panel" aria-label="Shot chart">
+<div class="demo-panel-head"><strong>Shot Chart</strong><label for="shot-filter">Show <select id="shot-filter"><option value="all">Both Teams</option><option value="home">Harbor</option><option value="away">Summit</option></select></label></div>
+<div class="demo-court-layout">
+<button type="button" class="demo-court" id="court" aria-label="Select shot location" aria-describedby="shot-status">
+<span class="demo-court-markings" aria-hidden="true"><span></span><span></span></span>
+<span id="shot-markers" aria-hidden="true"></span>
+</button>
+<div class="demo-court-info"><p id="shot-status"></p><p><span class="demo-shot-key made"></span> Made <span class="demo-shot-key missed"></span> Missed</p><p>Orange for Harbor, white for Summit.</p><button type="button" id="clear-shot" disabled>Clear Location</button></div>
+</div>
+</section>
+<section class="demo-panel" aria-label="Play by play">
+<div class="demo-panel-head">
+<strong>Play-By-Play</strong>
+<div class="demo-controls">
+<button type="button" id="undo-play" disabled>Undo Play</button>
+<button type="button" id="redo-play" disabled>Redo Play</button>
+</div>
+</div>
+<ol class="demo-plays" id="demo-plays"></ol>
+<p id="demo-empty-plays">Recorded plays will appear here.</p>
+</section>
+<section class="demo-team-panels" aria-label="Player box scores" id="demo-box-scores"></section>
+<noscript><p>Enable JavaScript to use the clock, lineups, and stat entry.</p></noscript>
+</main>
+<footer class="wrap footer"><a class="brand" href="index.html" aria-label="CoachX home"><img src="coachx-wordmark.jpg" width="340" height="71" alt=""></a><a href="#top">Back to Top</a></footer>
+<dialog class="demo-dialog" id="clock-dialog" aria-labelledby="clock-title">
+<form id="clock-form">
+<strong id="clock-title">Edit Game Clock</strong>
+<div class="demo-time-fields">
+<label>Minutes<input id="clock-minutes" type="number" min="0" max="99" step="1" required></label>
+<label>Seconds<input id="clock-seconds" type="number" min="0" max="59.9" step="0.1" required></label>
+</div>
+<div class="demo-controls">
+<button type="button" data-close="clock-dialog">Cancel</button>
+<button class="demo-primary" type="submit">Set Clock</button>
+</div>
+</form>
+</dialog>
+<dialog class="demo-dialog" id="sub-dialog" aria-labelledby="sub-title">
+<strong id="sub-title">Quick Substitutions</strong>
+<div id="sub-controls"></div>
+</dialog>
+</body>
+</html>
