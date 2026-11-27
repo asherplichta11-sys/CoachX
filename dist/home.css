@@ -28,15 +28,16 @@
   padding-block: clamp(32px, 6vw, 64px);
   border-bottom: 1px solid var(--rule);
 }
-.home-about h2 { font-size: 1rem; }
 .home-mission {
   border-left: 3px solid var(--orange);
   padding: 0 0 0 clamp(16px, 3vw, 32px);
   margin-block: 0 clamp(36px, 6vw, 64px);
 }
-.home-mission h2 { font-size: clamp(1.6rem, 4.5vw, 2.65rem); line-height: 1.1; }
 .home-mission p { margin-top: .7rem; }
 @media (max-width: 690px) {
   .home-about { grid-template-columns: 1fr; gap: 12px; }
   .home-intro { min-height: 0; }
 }
+
+.home-about, .home-services { grid-template-columns: minmax(0, 1fr); }
+.home-about p { max-width: 66ch; }

@@ -58,7 +58,6 @@ nav a:hover, .footer > a:last-child:hover {
 }
 h1, h2 { font-family: "Exo 2", Arial, sans-serif; }
 h1 {
-  text-transform: uppercase;
   font-size: clamp(2rem, 7.1vw, 6.6rem);
   font-weight: 800;
   letter-spacing: -.045em;
@@ -167,7 +166,7 @@ button:hover { background: var(--ink); }
 .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
 .tier { padding: clamp(16px, 2.3vw, 26px); background: var(--wash); border: 1px solid var(--rule); border-radius: 8px; }
 .tier-full { border-color: var(--orange); }
-.tier h3 { margin: 0 0 .5rem; font: 700 1.45rem/1.1 "Exo 2", Arial, sans-serif; }
+.tier .content-name { margin: 0 0 .5rem; font: 700 1.45rem/1.1 "Exo 2", Arial, sans-serif; }
 .tier p, .tier li { color: var(--muted); }
 .tier ul { padding-left: 1.2rem; margin-bottom: 0; }
 .tier li + li { margin-top: .45rem; }
@@ -187,7 +186,7 @@ button:hover { background: var(--ink); }
 .example-grid figure > a { display: block; }
 .example-grid img { display: block; width: 100%; height: auto; border-radius: 7px 7px 0 0; }
 .example-grid figcaption { padding: 16px; }
-.example-grid h3 { margin: .28rem 0; font: 700 1.3rem/1.2 "Exo 2", Arial, sans-serif; }
+.example-grid .content-name { margin: .28rem 0; font: 700 1.3rem/1.2 "Exo 2", Arial, sans-serif; }
 .example-grid figcaption > p { color: var(--muted); }
 .example-grid figcaption > .example-package { color: var(--orange); font-weight: 700; font-size: .875rem; }
 @media (max-width: 640px) {
@@ -197,4 +196,14 @@ button:hover { background: var(--ink); }
 @media (max-width: 520px) {
   .header { flex-wrap: wrap; gap: 12px; padding-block: 15px; }
   .header nav { flex-wrap: wrap; justify-content: flex-start; gap: 8px 15px; }
+}
+
+.content-name strong { color: var(--ink); }
+.project-copy .content-name, .program-heading .content-name {
+  margin-top: 0;
+  font: 700 clamp(1.3rem, 3vw, 2rem)/1.15 "Exo 2", Arial, sans-serif;
+}
+#work-title { margin-bottom: 0; }
+.work:has(> .project-copy:only-child), .program:has(> .program-list:only-child) {
+  grid-template-columns: minmax(0, 1fr);
 }
