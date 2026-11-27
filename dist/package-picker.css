@@ -1,0 +1,76 @@
+.tier {
+  position: relative;
+}
+
+.tier:hover,
+.tier:focus-within {
+  border-color: var(--orange);
+}
+
+.tier > .tier-action {
+  margin-top: 1rem;
+}
+
+.tier-trigger {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration-color: var(--orange);
+  text-underline-offset: .2em;
+}
+
+.tier-trigger::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  content: "";
+}
+
+.tier-trigger:focus-visible::after {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.tier > .project-link {
+  position: relative;
+  z-index: 1;
+}
+
+.package-preview {
+  box-sizing: border-box;
+  width: min(64rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(14px, 3vw, 28px);
+  color: var(--ink);
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.package-preview::backdrop {
+  background: rgb(0 0 0 / .8);
+}
+
+.package-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.package-preview-header .content-name {
+  font: 700 clamp(1.15rem, 3vw, 1.65rem)/1.2 "Exo 2", Arial, sans-serif;
+}
+
+.package-preview-close {
+  padding: .4rem .85rem;
+  color: var(--ink);
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.package-preview-close:hover {
+  border-color: var(--orange);
+}

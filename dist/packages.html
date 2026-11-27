@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="package-picker.css">
+<script src="package-picker.js" defer></script>
 </head>
 <body id="top">
 <header class="wrap header">
@@ -29,38 +31,77 @@
 <p class="content-name"><strong>Team Site</strong></p>
 <p>The basics for players, families, and fans.</p>
 <ul><li>Team homepage with your name, logo, and colors</li><li>Schedule, results, and roster</li><li>Coaching staff and team information</li></ul>
+<p class="tier-action"><a class="tier-trigger" href="#examples" data-package-choice="team-site" aria-label="View Team Site Examples">View Examples</a></p>
 </article>
 <article class="tier">
 <p class="content-name"><strong>Team Stats</strong></p>
 <p>Team Site plus a season stats program.</p>
 <ul><li>Team totals and individual player stats</li><li>Game box scores and season leaders</li><li>Deflection tracking and player trends</li><li>Staff tools for entering and editing stats</li></ul>
+<p class="tier-action"><a class="tier-trigger" href="#examples" data-package-choice="team-stats" aria-label="View Team Stats Examples">View Examples</a></p>
 </article>
 <article class="tier tier-full">
 <p class="content-name"><strong>Full Program</strong></p>
 <p>Team Stats plus the coaches’ tools built for St. Xavier.</p>
 <ul><li>Custom program branding across the site and reports</li><li>Live game desk and offline iPad entry</li><li>Season analytics and editable team goals</li><li>Opponent notebooks and printable scouting reports</li><li>Stat-sheet scanner, program history, and alumni tracker</li></ul>
+<p class="tier-action"><a class="tier-trigger" href="#examples" data-package-choice="full-program" aria-label="View Full Program Examples">View Examples</a></p>
 <a class="project-link" href="#full-program">See the full feature list</a>
 </article>
 </div>
 </section>
 <section class="examples" id="examples">
-<p>These examples use fictional teams and sample stats to show how the tools work.</p>
+<p>CoachX-branded previews based on the original interfaces. Player names are fictional and stat values are blank.</p>
 <div class="example-grid">
-<figure>
-<a href="examples/team-site.jpg"><img src="examples/team-site.jpg" width="720" height="400" loading="lazy" alt="Sample basketball schedule with opponents, home and away games, and tipoff times"></a>
-<figcaption><p class="example-package">Team Site</p><p class="content-name"><strong>Game Schedule</strong></p><p>Families can see where and when the team plays next.</p></figcaption>
+<figure data-package="team-site">
+<a href="examples/team-site.jpg"><img src="examples/team-site.jpg" width="1280" height="504" loading="lazy" alt="Varsity Schedule shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Team Site</p><p class="content-name"><strong>Varsity Schedule</strong></p><p>See how games, locations, and results are organized.</p></figcaption>
 </figure>
-<figure>
-<a href="examples/team-stats.jpg"><img src="examples/team-stats.jpg" width="720" height="400" loading="lazy" alt="Sample final score and player box score with points, rebounds, assists, and steals"></a>
-<figcaption><p class="example-package">Team Stats</p><p class="content-name"><strong>Game Box Score</strong></p><p>See each player’s numbers alongside the final score.</p></figcaption>
+<figure data-package="team-stats">
+<a href="examples/team-stats.jpg"><img src="examples/team-stats.jpg" width="1280" height="672" loading="lazy" alt="Team Stats Dashboard shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Team Stats</p><p class="content-name"><strong>Team Stats Dashboard</strong></p><p>See where shooting splits, season totals, and scoring margins appear.</p></figcaption>
 </figure>
-<figure>
-<a href="examples/live-game.jpg"><img src="examples/live-game.jpg" width="720" height="400" loading="lazy" alt="Sample live game desk with the score, quarter, game clock, and basketball shot chart"></a>
-<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Live Game Desk</strong></p><p>Track the score and the location of shots as they happen.</p></figcaption>
+<figure data-package="team-stats">
+<a href="examples/player-stats.jpg"><img src="examples/player-stats.jpg" width="1280" height="679" loading="lazy" alt="Player Stats shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Team Stats</p><p class="content-name"><strong>Player Stats</strong></p><p>See the player stat table, game filters, and CSV download.</p></figcaption>
 </figure>
-<figure>
-<a href="examples/scouting-report.jpg"><img src="examples/scouting-report.jpg" width="720" height="400" loading="lazy" alt="Sample scouting report with keys to the game and notes on two opposing players"></a>
-<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Scouting Report</strong></p><p>Bring matchup priorities and player notes into a printable report.</p></figcaption>
+<figure data-package="team-stats">
+<a href="examples/box-scores.jpg"><img src="examples/box-scores.jpg" width="1280" height="571" loading="lazy" alt="Game Box Scores shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Team Stats</p><p class="content-name"><strong>Game Box Scores</strong></p><p>Review both teams’ player stats alongside the play-by-play.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/coaches-panel.jpg"><img src="examples/coaches-panel.jpg" width="1280" height="618" loading="lazy" alt="Coaches Panel shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Coaches Panel</strong></p><p>Open analytics, scouting, stats entry, and roster tools from one panel.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/live-game.jpg"><img src="examples/live-game.jpg" width="1280" height="660" loading="lazy" alt="Live Game Desk shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Live Game Desk</strong></p><p>See the clock, score, and lineups coaches use during games.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/game-entry.jpg"><img src="examples/game-entry.jpg" width="1280" height="812" loading="lazy" alt="Game Entry shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Game Entry</strong></p><p>Record shots, rebounds, turnovers, and other plays.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/season-analytics.jpg"><img src="examples/season-analytics.jpg" width="1280" height="744" loading="lazy" alt="Season Analytics shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Season Analytics</strong></p><p>Compare game-by-game metrics, team goals, and season summaries.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/practice-efficiency.jpg"><img src="examples/practice-efficiency.jpg" width="1280" height="806" loading="lazy" alt="Practice Efficiency Tracker shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Practice Efficiency Tracker</strong></p><p>Track points, possessions, and turnovers for practice groups.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/opponent-notebook.jpg"><img src="examples/opponent-notebook.jpg" width="1280" height="994" loading="lazy" alt="Opponent Notebook shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Opponent Notebook</strong></p><p>Keep opponent research and scouting notes together.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/scouting-report.jpg"><img src="examples/scouting-report.jpg" width="1280" height="712" loading="lazy" alt="Scouting Report shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Scouting Report</strong></p><p>Select players and prepare a report for print or PDF.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/team-sign-in.jpg"><img src="examples/team-sign-in.jpg" width="1280" height="853" loading="lazy" alt="Team Sign In shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Team Sign In</strong></p><p>See how the branded team sign-in screen is laid out.</p></figcaption>
+</figure>
+<figure data-package="full-program">
+<a href="examples/workspace-sign-in.jpg"><img src="examples/workspace-sign-in.jpg" width="1280" height="833" loading="lazy" alt="Team Workspace shown in the CoachX demo interface"></a>
+<figcaption><p class="example-package">Full Program</p><p class="content-name"><strong>Team Workspace</strong></p><p>See the private team workspace with blank sign-in fields.</p></figcaption>
 </figure>
 </div>
 </section>
@@ -84,6 +125,13 @@
 <p>Choose the features you need and download a brief to share with your staff.</p>
 <a class="project-link" href="index.html#plan">Open the project planner</a>
 </section>
+<dialog class="package-preview" aria-labelledby="package-preview-title">
+<div class="package-preview-header">
+<p id="package-preview-title" class="content-name"></p>
+<form method="dialog"><button class="package-preview-close" type="submit">Close</button></form>
+</div>
+<div class="example-grid package-preview-grid"></div>
+</dialog>
 </main>
 <footer class="wrap footer"><a class="brand" href="index.html" aria-label="CoachX home"><img src="coachx-wordmark.jpg" width="340" height="71" alt=""></a><a href="#top">Back to top</a></footer>
 </body>
