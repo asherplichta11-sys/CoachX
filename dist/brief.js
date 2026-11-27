@@ -22,3 +22,7 @@ form.addEventListener('submit', (event) => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   status.textContent = 'Your project brief is ready to download.';
 });
+
+document.querySelector('#plan-link').addEventListener('click', () => {
+  form.closest('details').open = true;
+});
