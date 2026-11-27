@@ -158,3 +158,24 @@ button:hover { background: var(--ink); }
   #plan-link { padding-inline: .5rem; }
   dl > div { grid-template-columns: 1fr; gap: 3px; }
 }
+
+[aria-current="page"] { color: var(--orange); }
+.packages-intro { padding-block: clamp(36px, 7vw, 80px); max-width: 760px; }
+.packages-intro h1 { font-size: clamp(2.3rem, 7vw, 5.7rem); }
+.packages-intro p, .program-heading p { margin-top: 1rem; color: var(--muted); max-width: 62ch; }
+.packages h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.1; }
+.tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 20px; }
+.tier { padding: clamp(16px, 2.3vw, 26px); background: var(--wash); border: 1px solid var(--rule); border-radius: 8px; }
+.tier-full { border-color: var(--orange); }
+.tier h3 { margin: 0 0 .5rem; font: 700 1.45rem/1.1 "Exo 2", Arial, sans-serif; }
+.tier p, .tier li { color: var(--muted); }
+.tier ul { padding-left: 1.2rem; margin-bottom: 0; }
+.tier li + li { margin-top: .45rem; }
+.program { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; padding-block: clamp(42px, 7vw, 80px); }
+.program-list > div { grid-template-columns: minmax(105px, 1fr) 2fr; }
+@media (max-width: 820px) {
+  .tier-grid, .program { grid-template-columns: 1fr; }
+}
+@media (max-width: 410px) {
+  .program-list > div { grid-template-columns: 1fr; }
+}

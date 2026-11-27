@@ -26,3 +26,7 @@ form.addEventListener('submit', (event) => {
 document.querySelector('#plan-link').addEventListener('click', () => {
   form.closest('details').open = true;
 });
+
+if (window.location.hash === '#plan') {
+  form.closest('details').open = true;
+}
