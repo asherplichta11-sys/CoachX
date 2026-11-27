@@ -1,0 +1,20 @@
+.demo-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.demo-tools a {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .45rem .8rem;
+  text-decoration: none;
+}
+.demo-tools a:hover { border-color: var(--orange); }
+.demo-tools a[aria-current="page"] {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #000;
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try the CoachX scouting report editor with fictional opponents and a printable game plan.">
+<title>Scouting Report Demo | CoachX</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="coachx-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="demo-tools.css">
+<link rel="stylesheet" href="scouting-demo.css">
+<script src="scouting-demo.js" defer></script>
+</head>
+<body id="top">
+<header class="wrap header">
+<a class="brand" href="index.html" aria-label="CoachX home"><img src="coachx-wordmark.jpg" width="340" height="71" alt=""></a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="work.html">Our Work</a><a href="packages.html">Packages</a><a href="demo.html" aria-current="page">Demo</a><a href="index.html#plan" id="plan-link">Plan a site</a></nav>
+</header>
+<main class="wrap stats-demo report-demo">
+<nav class="demo-tools" aria-label="Choose A Demo">
+<a href="demo.html">Stats Program</a>
+<a href="scouting-demo.html" aria-current="page">Scouting Report</a>
+</nav>
+<div class="demo-intro">
+<h1>Scouting Report Demo</h1>
+<p>Pick a fictional opponent, add players, and edit the report on the page. Saved reports stay in this browser.</p>
+</div>
+<section class="report-toolbar" aria-label="Report Controls">
+<label for="report-opponent">Opponent<select id="report-opponent"></select></label>
+<label for="report-game">Game<select id="report-game"></select></label>
+<button type="button" id="report-reset">Reset Draft</button>
+<button type="button" id="report-save">Save Report</button>
+<button type="button" id="report-print" class="demo-primary">Print / Save PDF</button>
+</section>
+<section class="report-roster" aria-label="Opponent Roster">
+<div class="report-roster-head"><strong>Add Players To The Report</strong><button type="button" id="report-add-players" disabled>Add Selected Players</button></div>
+<div id="report-player-options" class="report-player-options"></div>
+</section>
+<p id="report-status" class="report-status" role="status"></p>
+<div id="report-preview" class="report-preview"></div>
+<noscript><p>Enable JavaScript to edit, save, or print a demo scouting report.</p></noscript>
+</main>
+<footer class="wrap footer"><a class="brand" href="index.html" aria-label="CoachX home"><img src="coachx-wordmark.jpg" width="340" height="71" alt=""></a><a href="#top">Back to Top</a></footer>
+</body>
+</html>
