@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="coachX builds custom websites for sports teams, with stats, schedules, rosters and scores in one place.">
+<title>coachX | Websites for sports teams</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header class="wrap nav">
+<a class="brand" href="#top" aria-label="coachX home">coach<span>X</span></a>
+<nav aria-label="Main navigation"><a href="#work">Our work</a><a href="#services">What we build</a></nav>
+<a class="button small outline" href="#plan">Plan your site</a>
+</header>
+<main>
+<section class="hero wrap">
+<div class="pitch">
+<p class="eyebrow">Custom websites for sports teams</p>
+<h1>Give your team<br>a <em>home court.</em></h1>
+<p>coachX builds team websites that bring scores, stats, schedules, and rosters together. One place for everyone who follows the team.</p>
+<a class="button" href="#work">See our work</a>
+</div>
+<div class="graphic">
+<div class="court" aria-hidden="true"><i></i><b></b></div>
+<div class="score">
+<div class="scorehead"><span>Basketball scoreboard</span><span>Demo</span></div>
+<div class="teams"><div><small>HOME</small><strong>68</strong></div><div class="final">FINAL</div><div><small>AWAY</small><strong>54</strong></div></div>
+<div class="scorefoot">VARSITY BASKETBALL <span>GAME RECAP</span></div>
+</div>
+</div>
+</section>
+<section id="work" class="work">
+<div class="wrap workgrid">
+<div><p class="eyebrow">Featured example</p><h2>St. Xavier<br>Basketball Stats</h2><p>See the kind of team stats website coachX builds for sports programs.</p><a class="button outline" href="https://stxavierbkbstats.site/">Visit the St. Xavier site</a></div>
+<div class="project" aria-hidden="true"><div class="projectline"></div><div class="projectname">ST. XAVIER<br><span>BASKETBALL</span></div><div class="projectline"></div></div>
+</div>
+</section>
+<section class="wrap services" id="services">
+<p class="eyebrow">What we build</p><h2>Everything fans look for.</h2>
+<div class="cards">
+<article><h3>Scores &amp; stats</h3><p>Give fans a place to check results, box scores, and season leaders.</p></article>
+<article><h3>Schedules &amp; results</h3><p>Make it easy to find the next game and see how the season is going.</p></article>
+<article><h3>Rosters &amp; player profiles</h3><p>Introduce the players behind the numbers and give your roster a home.</p></article>
+</div>
+</section>
+<section id="plan" class="planning"><div class="wrap plan">
+<div><p class="eyebrow">Plan your site</p><h2>What does your team need?</h2><p>Pick the features you want and download a short brief to share with your team.</p></div>
+<form id="brief">
+<label for="team">Team or program name</label>
+<input id="team" name="team" required maxlength="100" placeholder="Your team name">
+<fieldset><legend>Features</legend>
+<label><input type="checkbox" name="feature" value="Scores and stats" checked> Scores and stats</label>
+<label><input type="checkbox" name="feature" value="Schedules and results"> Schedules and results</label>
+<label><input type="checkbox" name="feature" value="Rosters and player profiles"> Rosters and player profiles</label></fieldset>
+<button type="submit" class="button">Download project brief</button><p id="status" role="status"></p>
+</form>
+</div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top" aria-label="coachX home">coach<span>X</span></a><a href="#top">Back to top</a></footer>
+<script src="brief.js"></script>
+</body>
+</html>
