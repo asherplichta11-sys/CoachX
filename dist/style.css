@@ -179,3 +179,17 @@ button:hover { background: var(--ink); }
 @media (max-width: 410px) {
   .program-list > div { grid-template-columns: 1fr; }
 }
+
+.examples { margin-top: clamp(42px, 7vw, 80px); }
+.examples > p { margin-top: .75rem; color: var(--muted); }
+.example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.example-grid figure { margin: 0; background: var(--wash); border: 1px solid var(--rule); border-radius: 8px; }
+.example-grid figure > a { display: block; }
+.example-grid img { display: block; width: 100%; height: auto; border-radius: 7px 7px 0 0; }
+.example-grid figcaption { padding: 16px; }
+.example-grid h3 { margin: .28rem 0; font: 700 1.3rem/1.2 "Exo 2", Arial, sans-serif; }
+.example-grid figcaption > p { color: var(--muted); }
+.example-grid figcaption > .example-package { color: var(--orange); font-weight: 700; font-size: .875rem; }
+@media (max-width: 640px) {
+  .example-grid { grid-template-columns: 1fr; }
+}
