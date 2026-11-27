@@ -1,0 +1,42 @@
+.home-intro { min-height: clamp(300px, 42vw, 480px); }
+.home-intro p, .home-about p, .home-mission p {
+  color: var(--muted);
+  max-width: 56ch;
+}
+.home-intro p { margin-top: 1.2rem; font-size: clamp(1rem, 2vw, 1.2rem); }
+.home-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-top: 1.4rem;
+}
+.home-links .project-link { margin-top: 0; }
+.home-cta {
+  background: var(--orange);
+  color: #000;
+  border-radius: 6px;
+  padding: .65rem .9rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+.home-cta:hover { background: var(--ink); }
+.home-about {
+  display: grid;
+  grid-template-columns: minmax(155px, 1fr) minmax(0, 2fr);
+  gap: 28px;
+  padding-block: clamp(32px, 6vw, 64px);
+  border-bottom: 1px solid var(--rule);
+}
+.home-about h2 { font-size: 1rem; }
+.home-mission {
+  border-left: 3px solid var(--orange);
+  padding: 0 0 0 clamp(16px, 3vw, 32px);
+  margin-block: 0 clamp(36px, 6vw, 64px);
+}
+.home-mission h2 { font-size: clamp(1.6rem, 4.5vw, 2.65rem); line-height: 1.1; }
+.home-mission p { margin-top: .7rem; }
+@media (max-width: 690px) {
+  .home-about { grid-template-columns: 1fr; gap: 12px; }
+  .home-intro { min-height: 0; }
+}

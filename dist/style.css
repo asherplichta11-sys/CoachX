@@ -193,3 +193,8 @@ button:hover { background: var(--ink); }
 @media (max-width: 640px) {
   .example-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 520px) {
+  .header { flex-wrap: wrap; gap: 12px; padding-block: 15px; }
+  .header nav { flex-wrap: wrap; justify-content: flex-start; gap: 8px 15px; }
+}
