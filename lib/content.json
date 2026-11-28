@@ -1,0 +1,86 @@
+{
+  "tiers": [
+    {
+      "name": "Team Site",
+      "description": "The basics for players, families, and fans.",
+      "features": [
+        "Team homepage with your name, logo, and colors",
+        "Schedule, results, and roster",
+        "Coaching staff and team information"
+      ]
+    },
+    {
+      "name": "Team Stats",
+      "description": "Team Site plus a season stats program.",
+      "features": [
+        "Team totals and individual player stats",
+        "Game box scores and season leaders",
+        "Deflection tracking and player trends",
+        "Staff tools for entering and editing stats"
+      ]
+    },
+    {
+      "name": "Full Program",
+      "description": "Team Stats plus the coaches’ tools built for St. Xavier.",
+      "features": [
+        "Custom program branding across the site and reports",
+        "Live game desk and offline iPad entry",
+        "Season analytics and editable team goals",
+        "Opponent notebooks and printable scouting reports",
+        "Stat-sheet scanner, program history, and alumni tracker"
+      ]
+    }
+  ],
+  "program": [
+    {
+      "title": "Team website",
+      "description": "Program colors and logo, schedule and results, player and team stats, roster, staff, deflection trends, program history, and alumni spotlights."
+    },
+    {
+      "title": "Live game desk",
+      "description": "Record play-by-play, shots, and substitutions with clock and period controls, keyboard shortcuts, and undo/redo. Review line scores, box scores, and shot charts for both teams. An iPad prepared online can keep recording offline and sync when it reconnects."
+    },
+    {
+      "title": "Stats entry and imports",
+      "description": "Enter or edit game stats by hand. Scan a paper stat sheet from a local photo or a connected Google Drive account, then review the numbers before saving. Refresh published stats and opponent rosters where sources are available."
+    },
+    {
+      "title": "Season analytics",
+      "description": "Compare games and season trends for shooting, points per possession, turnover rate, offensive rebounding, and paint scoring when recorded. Set team goals and see which games met them."
+    },
+    {
+      "title": "Opponent scouting",
+      "description": "Keep a notebook per opponent with a quick-read brief, roster, player notes, research links, and available opponent stats. Build an editable report from saved roster and box-score data, then print it or save it as a branded one-page PDF."
+    },
+    {
+      "title": "Coaches’ workspace",
+      "description": "Manage the roster, schedule, staff, stats, and content in a private portal. Give staff access to the tools they need through individual editing permissions."
+    },
+    {
+      "title": "College alumni tracker",
+      "description": "Follow former players with college season totals, per-game averages, and game logs tied to official athletics sources when available."
+    }
+  ],
+  "work": [
+    {
+      "title": "Team website",
+      "description": "St. Xavier branding, schedules, results, rosters, team and player stats, program history, and alumni spotlights."
+    },
+    {
+      "title": "Live game desk",
+      "description": "Play-by-play, substitutions, box scores, and shot charts. A prepared iPad can record offline and sync when it reconnects."
+    },
+    {
+      "title": "Season analytics",
+      "description": "Game-by-game comparisons for shooting, turnovers, points per possession, and rebounding, with goals coaches can adjust throughout the season."
+    },
+    {
+      "title": "Opponent scouting",
+      "description": "A notebook for each opponent with roster notes and research links, plus editable scouting reports that staff can print or save as PDFs."
+    },
+    {
+      "title": "Stats entry",
+      "description": "Staff can enter stats by hand or scan a paper stat sheet and review the numbers before saving."
+    }
+  ]
+}

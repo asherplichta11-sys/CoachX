@@ -1,2 +1,11 @@
 /.openai/
 /.vercel/
+/node_modules/
+/.next/
+/out/
+/public/legacy/
+/public/demo.*
+/public/demo-tools.css
+/public/scouting-demo.*
+/public/style.css
+/public/coachx-wordmark.jpg

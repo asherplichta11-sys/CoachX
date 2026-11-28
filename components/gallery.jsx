@@ -1,0 +1,174 @@
+'use client';
+
+import Image from 'next/image';
+import { useId, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+
+const packageKeys = ['team-site', 'team-stats', 'full-program'];
+const groups = ['Log In', 'Analytics', 'Player Stats', 'Team Stats', 'Stats Program', 'Scouting Report'];
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+export function ScreenFigure({ screen, priority = false }) {
+  const src = '/screens/' + screen.id + '.webp';
+
+  return (
+    <figure className="gallery-figure">
+      <a href={src} className="gallery-image-link" aria-label={'Open full-size screenshot of ' + screen.title}>
+        <Image
+          src={src}
+          width={screen.width}
+          height={screen.height}
+          sizes="(max-width: 760px) 100vw, 50vw"
+          alt={screen.title + ' in the St. Xavier basketball app'}
+          loading={priority ? 'eager' : 'lazy'}
+        />
+      </a>
+      <figcaption className="gallery-caption">
+        <h3>{screen.title}</h3>
+        <p>{screen.description}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ScreenGallery({ screens }) {
+  const id = useId();
+  const tabRefs = useRef([]);
+  const [active, setActive] = useState(0);
+  const available = groups.filter((group) => screens.some((screen) => screen.group === group));
+
+  function handleTabKey(event, index) {
+    const last = available.length - 1;
+    const next = {
+      ArrowLeft: index === 0 ? last : index - 1,
+      ArrowRight: index === last ? 0 : index + 1,
+      Home: 0,
+      End: last
+    }[event.key];
+
+    if (next === undefined) return;
+    event.preventDefault();
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  }
+
+  return (
+    <div className="screen-gallery">
+      <div className="gallery-tabs" role="tablist" aria-label="St. Xavier App Screens">
+        {available.map((group, index) => (
+          <button
+            key={group}
+            type="button"
+            role="tab"
+            id={id + '-tab-' + index}
+            aria-controls={id + '-panel-' + index}
+            aria-selected={active === index}
+            tabIndex={active === index ? 0 : -1}
+            ref={(node) => { tabRefs.current[index] = node; }}
+            onClick={() => setActive(index)}
+            onKeyDown={(event) => handleTabKey(event, index)}
+          >
+            {group}
+          </button>
+        ))}
+      </div>
+      {available.map((group, index) => (
+        <div
+          key={group}
+          role="tabpanel"
+          id={id + '-panel-' + index}
+          aria-labelledby={id + '-tab-' + index}
+          hidden={active !== index}
+          tabIndex={0}
+        >
+          {active === index && (
+            <>
+              {group === 'Stats Program' && (
+                <a className="text-link gallery-demo-link" href="/demo.html">Try the Stats Program Demo</a>
+              )}
+              {group === 'Scouting Report' && (
+                <a className="text-link gallery-demo-link" href="/scouting-demo.html">Try the Scouting Report Demo</a>
+              )}
+              <div className="gallery-grid">
+                {screens.filter((screen) => screen.group === group).map((screen) => (
+                  <ScreenFigure key={screen.id} screen={screen} />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function PackageCards({ tiers, screens, prices, pricingIsEstimate }) {
+  const dialogRef = useRef(null);
+  const openerRef = useRef(null);
+  const [selected, setSelected] = useState(null);
+  const titleId = useId();
+  const previewScreens = screens.filter((screen) => screen.packages.includes(packageKeys[selected]));
+
+  function openExamples(event, index) {
+    const dialog = dialogRef.current;
+    if (
+      typeof dialog?.showModal !== 'function' || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey
+    ) return;
+    event.preventDefault();
+    openerRef.current = event.currentTarget;
+    flushSync(() => setSelected(index));
+    dialog.showModal();
+  }
+
+  return (
+    <>
+      <div className="tier-grid">
+        {tiers.map((tier, index) => {
+          const price = prices[index];
+          return (
+            <article className="tier-card" key={tier.name}>
+              <h2>{tier.name}</h2>
+              {Number.isFinite(price) && (
+                <p className="tier-price">
+                  {pricingIsEstimate ? 'Estimated starting price' : 'Starting at'} <strong>{dollars.format(price)}</strong>
+                </p>
+              )}
+              <p>{tier.description}</p>
+              <ul className="tier-features">
+                {tier.features.map((feature) => <li key={feature}>{feature}</li>)}
+              </ul>
+              {index === 2 && <a className="text-link tier-detail-link" href="#full-program">See the full feature list</a>}
+              <a
+                className="tier-example"
+                href="#examples"
+                aria-haspopup="dialog"
+                aria-label={'View ' + tier.name + ' examples'}
+                onClick={(event) => openExamples(event, index)}
+              >
+                View Examples
+              </a>
+            </article>
+          );
+        })}
+      </div>
+      <dialog
+        className="example-modal"
+        data-lenis-prevent=""
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        onClose={() => openerRef.current?.focus()}
+      >
+        <div className="modal-head">
+          <h2 id={titleId}>{selected === null ? 'Package Examples' : tiers[selected].name + ' Examples'}</h2>
+          <form method="dialog">
+            <button className="modal-close" type="submit">Close</button>
+          </form>
+        </div>
+        <div className="gallery-grid modal-screen-grid">
+          {previewScreens.map((screen) => <ScreenFigure key={screen.id} screen={screen} />)}
+        </div>
+      </dialog>
+    </>
+  );
+}
