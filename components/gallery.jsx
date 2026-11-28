@@ -19,7 +19,7 @@ export function ScreenFigure({ screen, priority = false }) {
           width={screen.width}
           height={screen.height}
           sizes="(max-width: 760px) 100vw, 50vw"
-          alt={screen.title + ' in the St. Xavier basketball app'}
+          alt={screen.title + ' in the CoachX-branded app preview'}
           loading={priority ? 'eager' : 'lazy'}
         />
       </a>
@@ -54,7 +54,7 @@ export function ScreenGallery({ screens }) {
 
   return (
     <div className="screen-gallery">
-      <div className="gallery-tabs" role="tablist" aria-label="St. Xavier App Screens">
+      <div className="gallery-tabs" role="tablist" aria-label="CoachX App Screens">
         {available.map((group, index) => (
           <button
             key={group}

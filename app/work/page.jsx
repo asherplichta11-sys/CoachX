@@ -29,10 +29,10 @@ export default function WorkPage() {
             width={caseScreen.width}
             height={caseScreen.height}
             sizes="(max-width: 760px) 100vw, 58vw"
-            alt="St. Xavier basketball coaching portal showing the seven coaching tools"
+            alt="CoachX-branded coaching portal showing seven coaching tools"
             loading="eager"
           />
-          <figcaption className="figure-caption">The St. Xavier coaches’ panel.</figcaption>
+          <figcaption className="figure-caption">The coaches’ panel in CoachX branding.</figcaption>
         </figure>
       </section>
       <section className="shell section case-details" aria-labelledby="work-details-title" data-reveal>
@@ -48,7 +48,7 @@ export default function WorkPage() {
       </section>
       <section className="shell section" aria-labelledby="work-screens-title" data-reveal>
         <h2 id="work-screens-title" className="section-heading">Inside the App</h2>
-        <p>Actual screens from the St. Xavier app, with player names obscured.</p>
+        <p>St. Xavier app screens shown in CoachX branding, with player names obscured.</p>
         <div className="gallery-grid">
           {caseScreens.map((screen) => <ScreenFigure key={screen.id} screen={screen} />)}
         </div>

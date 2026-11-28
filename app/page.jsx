@@ -29,10 +29,10 @@ export default function Home() {
         <figure className="hero-device">
           <picture className="device-screen">
             <source media="(max-width: 720px)" srcSet="/screens/coaches-panel-small.webp" />
-            <img src="/screens/coaches-panel.webp" width="1440" height="697" fetchPriority="high"
-              alt="The St. Xavier Coaches Panel with links to analytics, scouting, stats entry, and roster tools" />
+            <img src="/screens/coaches-panel.webp" width="1440" height="696" fetchPriority="high"
+              alt="CoachX-branded Coaches Panel with analytics, scouting, stats entry, and roster tools" />
           </picture>
-          <figcaption>St. Xavier Basketball Coaches Panel</figcaption>
+          <figcaption>CoachX Coaches Panel</figcaption>
         </figure>
       </section>
       <Marquee />
@@ -60,7 +60,7 @@ export default function Home() {
               <div className="tour-visual">
                 {walkthrough.map((screen) => <figure className="tour-slide" data-tour-slide id={'tour-' + screen.id} key={screen.id}>
                   <a href={'/screens/' + screen.id + '.webp'}>
-                    <img src={'/screens/' + screen.id + '.webp'} width={screen.width} height={screen.height} loading="lazy" alt={screen.title + ' in the St. Xavier app'} />
+                    <img src={'/screens/' + screen.id + '.webp'} width={screen.width} height={screen.height} loading="lazy" alt={screen.title + ' in the CoachX-branded app preview'} />
                   </a>
                   <figcaption><strong>{screen.title}</strong><span>{screen.description}</span></figcaption>
                 </figure>)}
