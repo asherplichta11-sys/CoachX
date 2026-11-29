@@ -1,8 +1,34 @@
 'use client';
 
 import Image from 'next/image';
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+
+function playGalleryEntrance(element, distance) {
+  let cancelled = false;
+  let animation;
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stop = () => {
+    cancelled = true;
+    animation?.cancel();
+  };
+
+  if (element && !preference.matches) {
+    import('motion').then(({ animate }) => {
+      if (cancelled || !element.isConnected || preference.matches) return;
+      animation = animate(element, {
+        opacity: [0.55, 1],
+        transform: ['translateY(' + distance + 'px)', 'translateY(0)']
+      }, { duration: 0.33, ease: [0.22, 1, 0.36, 1] });
+    }).catch(() => {});
+    preference.addEventListener('change', stop, { once: true });
+  }
+
+  return () => {
+    preference.removeEventListener('change', stop);
+    stop();
+  };
+}
 
 const groups = ['Log In', 'Analytics', 'Player Stats', 'Team Stats', 'Stats Program', 'Scouting Report'];
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
@@ -33,8 +59,11 @@ export function ScreenFigure({ screen, priority = false }) {
 export function ScreenGallery({ screens }) {
   const id = useId();
   const tabRefs = useRef([]);
+  const activePanel = useRef(null);
   const [active, setActive] = useState(0);
   const available = groups.filter((group) => screens.some((screen) => screen.group === group));
+
+  useEffect(() => playGalleryEntrance(activePanel.current, 9), [active]);
 
   function handleTabKey(event, index) {
     const last = available.length - 1;
@@ -78,6 +107,7 @@ export function ScreenGallery({ screens }) {
           id={id + '-panel-' + index}
           aria-labelledby={id + '-tab-' + index}
           hidden={active !== index}
+          ref={active === index ? activePanel : undefined}
           tabIndex={0}
         >
           {active === index && (
@@ -106,6 +136,10 @@ export function PackageCards({ tiers, screens }) {
   const openerRef = useRef(null);
   const [selected, setSelected] = useState(null);
   const titleId = useId();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (open) return playGalleryEntrance(dialogRef.current, 12);
+  }, [open, selected]);
   const selectedTier = tiers[selected];
   const previewScreens = screens.filter((screen) =>
     selectedTier && (selectedTier.id === 'coaching-suite' || screen.packages.includes(selectedTier.id))
@@ -121,6 +155,7 @@ export function PackageCards({ tiers, screens }) {
     openerRef.current = event.currentTarget;
     flushSync(() => setSelected(index));
     dialog.showModal();
+    setOpen(true);
   }
 
   return (
@@ -158,7 +193,10 @@ export function PackageCards({ tiers, screens }) {
         data-lenis-prevent=""
         ref={dialogRef}
         aria-labelledby={titleId}
-        onClose={() => openerRef.current?.focus()}
+        onClose={() => {
+          setOpen(false);
+          openerRef.current?.focus();
+        }}
       >
         <div className="modal-head">
           <h2 id={titleId}>{selected === null ? 'Package Examples' : tiers[selected].name + ' Examples'}</h2>

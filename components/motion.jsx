@@ -6,18 +6,36 @@ import { usePathname } from 'next/navigation';
 const motionAllowed = '(prefers-reduced-motion: no-preference)';
 const finePointer = '(hover: hover) and (pointer: fine)';
 
-function revealSections(gsap) {
-  gsap.utils.toArray('[data-reveal]').forEach((section) => {
-    const children = section.querySelectorAll('[data-reveal-item]');
-    gsap.from(children.length ? [...children] : section, {
-      opacity: 0,
-      y: 20,
-      duration: 0.6,
-      stagger: 0.085,
-      ease: 'power2.out',
-      scrollTrigger: { trigger: section, start: 'top 88%', once: true }
-    });
-  });
+const easeOut = [0.22, 1, 0.36, 1];
+
+function animateEntrance({ animate, inView, stagger }) {
+  const animations = [];
+  const run = (elements, frames, options) => {
+    if (elements.length) animations.push(animate(elements, frames, options));
+  };
+  const collect = (selector) => Array.from(document.querySelectorAll(selector));
+
+  run(collect('.hero-word'), {
+    opacity: [0.28, 1], transform: ['translateY(0.45em)', 'translateY(0)']
+  }, { duration: 0.7, delay: stagger(0.065), ease: easeOut });
+  run(collect('.hero-copy p, .hero-actions'), {
+    opacity: [0.35, 1], transform: ['translateY(12px)', 'translateY(0)']
+  }, { duration: 0.48, delay: stagger(0.065, { startDelay: 0.22 }), ease: easeOut });
+  run(collect('.hero-device .device-screen'), {
+    opacity: [0.7, 1], transform: ['translateY(14px) scale(0.98)', 'translateY(0) scale(1)']
+  }, { duration: 0.65, delay: 0.14, ease: easeOut });
+
+  const stopObserving = inView('[data-reveal]', (section) => {
+    const children = Array.from(section.querySelectorAll('[data-reveal-item]'));
+    run(children.length ? children : [section], {
+      opacity: [0.42, 1], transform: ['translateY(16px)', 'translateY(0)']
+    }, { duration: 0.58, delay: stagger(0.08), ease: easeOut });
+  }, { margin: '0px 0px -8% 0px' });
+
+  return () => {
+    stopObserving();
+    animations.forEach((animation) => animation.cancel());
+  };
 }
 
 function animateDetails(gsap) {
@@ -48,7 +66,7 @@ function animateDetails(gsap) {
   });
 }
 
-function pinTour(gsap, ScrollTrigger, lenis) {
+function pinTour(ScrollTrigger, lenis, animate) {
   const tour = document.querySelector('[data-tour]');
   const pin = tour?.querySelector('[data-tour-pin]');
   const slides = Array.from(tour?.querySelectorAll('[data-tour-slide]') ?? []);
@@ -56,9 +74,12 @@ function pinTour(gsap, ScrollTrigger, lenis) {
   if (!pin || slides.length < 2) return;
 
   let selected = -1;
+  let transition;
   const activate = (index) => {
     if (selected === index) return;
+    const previous = selected;
     selected = index;
+    transition?.cancel();
     slides.forEach((slide, position) => {
       const active = position === index;
       slide.dataset.active = String(active);
@@ -68,6 +89,12 @@ function pinTour(gsap, ScrollTrigger, lenis) {
       label.dataset.active = String(position === index);
       if (label.matches('button')) label.setAttribute('aria-pressed', String(position === index));
     });
+    if (previous !== -1) {
+      const from = index > previous ? 16 : -16;
+      transition = animate(slides[index], {
+        opacity: [0.6, 1], transform: ['translateX(' + from + 'px) scale(0.99)', 'translateX(0) scale(1)']
+      }, { duration: 0.38, ease: easeOut });
+    }
   };
   activate(0);
   tour.classList.add('is-pinned');
@@ -92,6 +119,7 @@ function pinTour(gsap, ScrollTrigger, lenis) {
 
   return () => {
     controllers.abort();
+    transition?.cancel();
     trigger.kill();
     tour.classList.remove('is-pinned');
     slides.forEach((slide) => {
@@ -144,8 +172,8 @@ export default function MotionController() {
   useEffect(() => {
     let disposed = false;
     let queries;
-    Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis')])
-      .then(([{ gsap }, { ScrollTrigger }, { default: Lenis }]) => {
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis'), import('motion')])
+      .then(([{ gsap }, { ScrollTrigger }, { default: Lenis }, motion]) => {
         if (disposed) return;
         gsap.registerPlugin(ScrollTrigger);
         queries = gsap.matchMedia();
@@ -155,19 +183,18 @@ export default function MotionController() {
           lenis.on('scroll', ScrollTrigger.update);
           const tick = (seconds) => lenis.raf(seconds * 1000);
           gsap.ticker.add(tick);
-          gsap.from('.hero-word', { opacity: 0, y: 16, stagger: 0.06, duration: 0.54, ease: 'power2.out' });
-          gsap.from('.hero-device', { y: 24, duration: 0.75, delay: 0.1, ease: 'power3.out' });
-          revealSections(gsap);
+          const stopEntrance = animateEntrance(motion);
           animateDetails(gsap);
           const counters = gsap.utils.toArray('[data-counter]').map((counter) => [counter, counter.textContent]);
           return () => {
+            stopEntrance();
             gsap.ticker.remove(tick);
             lenis.destroy();
             lenis = undefined;
             counters.forEach(([counter, value]) => { counter.textContent = value; });
           };
         });
-        queries.add(motionAllowed + ' and (min-width: 921px) and (min-height: 740px)', () => pinTour(gsap, ScrollTrigger, lenis));
+        queries.add(motionAllowed + ' and (min-width: 921px) and (min-height: 740px)', () => pinTour(ScrollTrigger, lenis, motion.animate));
         queries.add(motionAllowed + ' and ' + finePointer, () => initializePointer(gsap));
       })
       .catch(() => { queries?.revert(); });
