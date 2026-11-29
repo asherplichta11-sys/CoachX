@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ScreenFigure } from '../../components/gallery';
 import content from '../../lib/content.json';
-import { screens, stxUrl } from '../../lib/site';
+import { screens } from '../../lib/site';
 
 export const metadata = {
   alternates: { canonical: '/work' },
@@ -21,7 +21,7 @@ export default function WorkPage() {
         <div className="case-copy" data-reveal>
           <h1 id="work-title">St. Xavier Basketball</h1>
           <p>We built a team website for players and families, plus a private workspace where coaches record games, review season stats, and prepare for opponents.</p>
-          <a className="button" data-magnetic href={stxUrl}>Visit St. Xavier Basketball Stats</a>
+          <Link className="button" data-magnetic href="/schedule">Create A Google Calendar Schedule</Link>
         </div>
         <figure className="case-media" data-reveal>
           <Image
