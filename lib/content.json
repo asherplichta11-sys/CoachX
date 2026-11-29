@@ -10,7 +10,7 @@
         "Coaching staff and team information"
       ],
       "monthly": 39,
-      "yearly": 420
+      "season": 140
     },
     {
       "id": "coaching-suite",
@@ -28,7 +28,7 @@
         "Stat-sheet scanner, program history, and alumni tracker"
       ],
       "monthly": 89,
-      "yearly": 960
+      "season": 320
     }
   ],
   "program": [

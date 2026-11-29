@@ -127,14 +127,14 @@ export function PackageCards({ tiers, screens }) {
     <>
       <div className="tier-grid">
         {tiers.map((tier, index) => {
-          const yearlySavings = tier.monthly * 12 - tier.yearly;
+          const seasonSavings = tier.monthly * 4 - tier.season;
           return (
             <article className="tier-card" key={tier.name}>
               <h2>{tier.name}</h2>
               <div className="tier-billing">
                 <p className="tier-price"><strong>{dollars.format(tier.monthly)}</strong> / month</p>
-                <p className="tier-price"><strong>{dollars.format(tier.yearly)}</strong> / year</p>
-                <p className="tier-savings">Save {dollars.format(yearlySavings)} per year with annual billing.</p>
+                <p className="tier-price"><strong>{dollars.format(tier.season)}</strong> / season</p>
+                <p className="tier-savings">Four months. Save {dollars.format(seasonSavings)} compared with monthly billing.</p>
               </div>
               <p>{tier.description}</p>
               <ul className="tier-features">

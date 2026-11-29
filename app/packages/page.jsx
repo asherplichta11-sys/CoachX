@@ -6,7 +6,7 @@ import { screens, stxUrl } from '../../lib/site';
 export const metadata = {
   alternates: { canonical: '/packages' },
   title: 'Team Website and Coaching Packages',
-  description: 'Compare CoachX Team Site and Coaching Suite plans for high school and AAU basketball. Choose monthly or discounted yearly billing.'
+  description: 'Compare CoachX Team Site and Coaching Suite plans for high school and AAU basketball. Choose monthly billing or a discounted four-month season pass.'
 };
 
 export default function PackagesPage() {
