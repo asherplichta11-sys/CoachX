@@ -48,7 +48,7 @@ export default function WorkPage() {
       </section>
       <section className="shell section" aria-labelledby="work-screens-title" data-reveal>
         <h2 id="work-screens-title" className="section-heading">Inside the App</h2>
-        <p>St. Xavier app screens shown in CoachX branding, with player names obscured.</p>
+        <p>These CoachX demos show the same workflows with blank stats and fictional names.</p>
         <div className="gallery-grid">
           {caseScreens.map((screen) => <ScreenFigure key={screen.id} screen={screen} />)}
         </div>

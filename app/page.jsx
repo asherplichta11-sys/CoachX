@@ -27,7 +27,7 @@ export default function Home() {
         <figure className="hero-device">
           <picture className="device-screen">
             <source media="(max-width: 720px)" srcSet="/screens/coaches-panel-small.webp" />
-            <img src="/screens/coaches-panel.webp" width="1440" height="696" fetchPriority="high"
+            <img src="/screens/coaches-panel.webp" width="1280" height="618" fetchPriority="high"
               alt="CoachX-branded Coaches Panel with analytics, scouting, stats entry, and roster tools" />
           </picture>
           <figcaption>CoachX Coaches Panel</figcaption>
@@ -49,7 +49,7 @@ export default function Home() {
           <div className="shell">
             <div className="section-heading" data-reveal><h2>From Tipoff To Film Review</h2></div>
             <div className="tour-grid">
-              <div className="tour-steps" aria-label="St. Xavier app screens">
+              <div className="tour-steps" aria-label="CoachX demo screens">
                 {walkthrough.map((screen) => <button type="button" data-tour-label key={screen.id} aria-controls={'tour-' + screen.id}>
                   {screen.title}
                 </button>)}

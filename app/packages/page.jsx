@@ -22,7 +22,7 @@ export default function PackagesPage() {
       </section>
       <section className="shell section" id="examples" aria-labelledby="example-title" data-reveal>
         <h2 id="example-title" className="section-heading">Screen Gallery</h2>
-        <p>CoachX-branded app previews with player names obscured.</p>
+        <p>CoachX demos use blank stat fields and fictional names.</p>
         <ScreenGallery screens={screens} />
       </section>
       <section className="shell section case-details" id="full-program" aria-labelledby="program-title" data-reveal>
