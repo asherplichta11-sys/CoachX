@@ -18,7 +18,7 @@ export default function Home() {
           <h1>{headline.map((word, index) => (
             <span key={word}><span className="hero-word">{word}</span>{index < headline.length - 1 ? ' ' : ''}</span>
           ))}</h1>
-          <p>Basketball websites and coaching tools for high school and AAU programs.</p>
+          <p>Basketball websites and coaching tools for high school and AAU programs. Sharpen your game one practice at a time, then see the progress on game day.</p>
           <div className="hero-actions">
             <a className="button" data-magnetic href="/demo.html">Try The Demo</a>
             <a className="text-link" href="/work">See Our Work</a>
