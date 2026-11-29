@@ -115,37 +115,6 @@ p { text-wrap: pretty; }
 .device-screen img { width: 100%; }
 .hero-device figcaption { padding: 8px 4px 1px; color: var(--cream); font-size: .8rem; }
 
-.marquee {
-  position: relative;
-  overflow: hidden;
-  border-block: 1px solid var(--rule);
-  background: var(--tint);
-  color: var(--ink);
-}
-.marquee-track { display: flex; width: max-content; }
-.marquee-track > * { flex-shrink: 0; }
-.marquee-repeat { display: flex; align-items: center; gap: 34px; padding: 15px 34px 15px 0; }
-.marquee-repeat span { display: inline-flex; gap: 34px; align-items: center; white-space: nowrap; font-weight: 750; }
-.marquee-repeat span::after { content: ""; width: 6px; height: 6px; border: 1px solid var(--burnt); border-radius: 100%; }
-.marquee-toggle {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-  min-width: 5.7rem;
-  padding-inline: 1rem;
-  background: var(--tint);
-  border-left: 1px solid var(--rule);
-  font-size: .86rem;
-  font-weight: 750;
-  color: var(--deep-burnt);
-}
-.marquee-toggle:focus-visible { outline-offset: -4px; }
-.marquee-toggle:hover { background: var(--cream); }
-.marquee-track { animation: marquee-slide 38s linear infinite; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee[data-paused="true"] .marquee-track { animation-play-state: paused; }
-@keyframes marquee-slide { to { transform: translateX(-50%); } }
-
 .section { padding-block: var(--section-y); }
 .section-heading { margin-bottom: clamp(20px, 4vw, 60px); }
 .section-heading > p { max-width: 55ch; margin-top: 16px; color: var(--muted); }
@@ -339,9 +308,5 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; }
-  .marquee-track { animation: none; width: 100%; }
-  .marquee-repeat:nth-child(n+2), .marquee-toggle { display: none; }
-  .marquee-repeat { flex-wrap: wrap; gap: 10px 18px; padding-inline: var(--gutter); }
-  .marquee-repeat span { gap: 18px; }
   [data-tour] [data-tour-slide] { display: block !important; }
 }

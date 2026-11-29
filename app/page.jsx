@@ -1,5 +1,4 @@
 import Brief from '../components/brief';
-import Marquee from '../components/marquee';
 import { inquiryBooking, inquiryEmail, walkthrough } from '../lib/site';
 
 const services = [
@@ -35,7 +34,6 @@ export default function Home() {
           <figcaption>CoachX Coaches Panel</figcaption>
         </figure>
       </section>
-      <Marquee />
       <section className="shell section" data-reveal>
         <div className="section-heading" data-reveal-item>
           <h2>What We Build</h2>
