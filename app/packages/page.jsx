@@ -14,7 +14,7 @@ export default function PackagesPage() {
     <main id="content" tabIndex={-1} className="inner-page">
       <section className="shell section page-intro" aria-labelledby="package-title" data-reveal>
         <h1 id="package-title">CoachX Packages</h1>
-        <p>Start with a place for your team’s schedule and roster, or give your staff the tools to track games, review the season, and prepare for opponents. Both plans are priced per team with no setup fee.</p>
+        <p>Start with a place for your team’s schedule and roster, or give your staff the tools to track games, review the season, and prepare for opponents. Both plans are priced per team with no setup fee. A season pass covers four months, and you can renew for your next basketball season.</p>
         <a className="text-link" href="#examples">See the App Screens</a>
       </section>
       <section className="shell section" aria-label="Compare Packages" data-reveal>
@@ -42,8 +42,8 @@ export default function PackagesPage() {
       </section>
       <section className="shell section package-cta" aria-labelledby="package-cta-title" data-reveal>
         <h2 id="package-cta-title" className="section-heading">Plan Your Team Site</h2>
-        <p>Choose the features you need and download a brief to share with your staff.</p>
-        <Link className="button" data-magnetic href="/#plan">Open the Project Planner</Link>
+        <p>Tell us what your team needs for the upcoming season.</p>
+        <Link className="button" data-magnetic href="/#contact">Contact CoachX</Link>
       </section>
     </main>
   );

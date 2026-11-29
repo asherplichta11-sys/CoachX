@@ -3,7 +3,6 @@
     {
       "id": "team-site",
       "name": "Team Site",
-      "description": "The basics for players, families, and fans.",
       "features": [
         "Team homepage with your name, logo, and colors",
         "Schedule, results, and roster",
@@ -15,7 +14,6 @@
     {
       "id": "coaching-suite",
       "name": "Coaching Suite",
-      "description": "Everything in Team Site, plus game-day tools, season stats, and scouting for your coaching staff.",
       "features": [
         "Team totals and individual player stats",
         "Game box scores and season leaders",

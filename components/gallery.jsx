@@ -136,7 +136,6 @@ export function PackageCards({ tiers, screens }) {
                 <p className="tier-price"><strong>{dollars.format(tier.season)}</strong> / season</p>
                 <p className="tier-savings">Four months. Save {dollars.format(seasonSavings)} compared with monthly billing.</p>
               </div>
-              <p>{tier.description}</p>
               <ul className="tier-features">
                 {tier.features.map((feature) => <li key={feature}>{feature}</li>)}
               </ul>

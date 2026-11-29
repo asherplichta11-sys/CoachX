@@ -1,4 +1,3 @@
-import Brief from '../components/brief';
 import { inquiryBooking, inquiryEmail, walkthrough } from '../lib/site';
 
 const services = [
@@ -81,13 +80,12 @@ export default function Home() {
           <circle data-court-line cx="470" cy="250" r="58" />
         </svg>
       </section>
-      <section className="shell section plan-grid" id="plan" data-reveal>
+      <section className="shell section" id="plan" data-reveal>
         <div className="section-heading" data-reveal-item>
           <h2>Plan Your Site</h2>
-          <p>Pick the features your staff needs and download a brief to share with your team.</p>
+          <p>Compare plans to see what fits your team.</p>
           <a className="text-link" href="/packages">Compare Packages</a>
         </div>
-        <div data-reveal-item><Brief /></div>
       </section>
       <section className="shell section contact-block" id="contact" data-reveal>
         <div className="section-heading" data-reveal-item>
