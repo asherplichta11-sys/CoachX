@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { PackageCards, ScreenGallery } from '../../components/gallery';
 import content from '../../lib/content.json';
-import { prices, pricingIsEstimate, screens, stxUrl } from '../../lib/site';
+import { screens, stxUrl } from '../../lib/site';
 
 export const metadata = {
   alternates: { canonical: '/packages' },
   title: 'Team Website and Coaching Packages',
-  description: 'Compare CoachX Team Site, Team Stats, and Full Program packages for high school and AAU basketball.'
+  description: 'Compare CoachX Team Site and Coaching Suite plans for high school and AAU basketball. Choose monthly or discounted yearly billing.'
 };
 
 export default function PackagesPage() {
@@ -14,11 +14,11 @@ export default function PackagesPage() {
     <main id="content" tabIndex={-1} className="inner-page">
       <section className="shell section page-intro" aria-labelledby="package-title" data-reveal>
         <h1 id="package-title">CoachX Packages</h1>
-        <p>Start with a place for your team’s schedule and roster, or give your staff the tools to track games, review the season, and prepare for opponents.</p>
+        <p>Start with a place for your team’s schedule and roster, or give your staff the tools to track games, review the season, and prepare for opponents. Both plans are priced per team with no setup fee.</p>
         <a className="text-link" href="#examples">See the App Screens</a>
       </section>
       <section className="shell section" aria-label="Compare Packages" data-reveal>
-        <PackageCards tiers={content.tiers} screens={screens} prices={prices} pricingIsEstimate={pricingIsEstimate} />
+        <PackageCards tiers={content.tiers} screens={screens} />
       </section>
       <section className="shell section" id="examples" aria-labelledby="example-title" data-reveal>
         <h2 id="example-title" className="section-heading">Screen Gallery</h2>

@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
-const packageKeys = ['team-site', 'team-stats', 'full-program'];
 const groups = ['Log In', 'Analytics', 'Player Stats', 'Team Stats', 'Stats Program', 'Scouting Report'];
 const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
@@ -102,12 +101,15 @@ export function ScreenGallery({ screens }) {
   );
 }
 
-export function PackageCards({ tiers, screens, prices, pricingIsEstimate }) {
+export function PackageCards({ tiers, screens }) {
   const dialogRef = useRef(null);
   const openerRef = useRef(null);
   const [selected, setSelected] = useState(null);
   const titleId = useId();
-  const previewScreens = screens.filter((screen) => screen.packages.includes(packageKeys[selected]));
+  const selectedTier = tiers[selected];
+  const previewScreens = screens.filter((screen) =>
+    selectedTier && (selectedTier.id === 'coaching-suite' || screen.packages.includes(selectedTier.id))
+  );
 
   function openExamples(event, index) {
     const dialog = dialogRef.current;
@@ -125,20 +127,20 @@ export function PackageCards({ tiers, screens, prices, pricingIsEstimate }) {
     <>
       <div className="tier-grid">
         {tiers.map((tier, index) => {
-          const price = prices[index];
+          const yearlySavings = tier.monthly * 12 - tier.yearly;
           return (
             <article className="tier-card" key={tier.name}>
               <h2>{tier.name}</h2>
-              {Number.isFinite(price) && (
-                <p className="tier-price">
-                  {pricingIsEstimate ? 'Estimated starting price' : 'Starting at'} <strong>{dollars.format(price)}</strong>
-                </p>
-              )}
+              <div className="tier-billing">
+                <p className="tier-price"><strong>{dollars.format(tier.monthly)}</strong> / month</p>
+                <p className="tier-price"><strong>{dollars.format(tier.yearly)}</strong> / year</p>
+                <p className="tier-savings">Save {dollars.format(yearlySavings)} per year with annual billing.</p>
+              </div>
               <p>{tier.description}</p>
               <ul className="tier-features">
                 {tier.features.map((feature) => <li key={feature}>{feature}</li>)}
               </ul>
-              {index === 2 && <a className="text-link tier-detail-link" href="#full-program">See the full feature list</a>}
+              {tier.id === 'coaching-suite' && <a className="text-link tier-detail-link" href="#full-program">See the full feature list</a>}
               <a
                 className="tier-example"
                 href="#examples"

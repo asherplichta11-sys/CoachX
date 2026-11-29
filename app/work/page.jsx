@@ -55,7 +55,7 @@ export default function WorkPage() {
       </section>
       <section className="shell section package-cta" aria-labelledby="work-cta-title" data-reveal>
         <h2 id="work-cta-title" className="section-heading">Build This for Your Program</h2>
-        <Link className="button" data-magnetic href="/packages#full-program">Explore the Full Program Package</Link>
+        <Link className="button" data-magnetic href="/packages#full-program">Explore Coaching Suite</Link>
         <Link className="text-link" href="/#plan">Plan Your Team Site</Link>
       </section>
     </main>

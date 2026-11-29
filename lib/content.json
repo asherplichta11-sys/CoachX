@@ -1,34 +1,34 @@
 {
   "tiers": [
     {
+      "id": "team-site",
       "name": "Team Site",
       "description": "The basics for players, families, and fans.",
       "features": [
         "Team homepage with your name, logo, and colors",
         "Schedule, results, and roster",
         "Coaching staff and team information"
-      ]
+      ],
+      "monthly": 39,
+      "yearly": 420
     },
     {
-      "name": "Team Stats",
-      "description": "Team Site plus a season stats program.",
+      "id": "coaching-suite",
+      "name": "Coaching Suite",
+      "description": "Everything in Team Site, plus game-day tools, season stats, and scouting for your coaching staff.",
       "features": [
         "Team totals and individual player stats",
         "Game box scores and season leaders",
         "Deflection tracking and player trends",
-        "Staff tools for entering and editing stats"
-      ]
-    },
-    {
-      "name": "Full Program",
-      "description": "Team Stats plus the coaches’ tools built for St. Xavier.",
-      "features": [
+        "Staff tools for entering and editing stats",
         "Custom program branding across the site and reports",
         "Live game desk and offline iPad entry",
         "Season analytics and editable team goals",
         "Opponent notebooks and printable scouting reports",
         "Stat-sheet scanner, program history, and alumni tracker"
-      ]
+      ],
+      "monthly": 89,
+      "yearly": 960
     }
   ],
   "program": [
