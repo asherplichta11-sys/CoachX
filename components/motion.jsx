@@ -1,6 +1,6 @@
 'use client';
 
-import { createElement, useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 const motionAllowed = '(prefers-reduced-motion: no-preference)';
@@ -105,7 +105,7 @@ function pinTour(gsap, ScrollTrigger, lenis) {
   };
 }
 
-function initializePointer(gsap, cursor) {
+function initializePointer(gsap) {
   const controls = new AbortController();
   const listen = (target, event, handler) =>
     target.addEventListener(event, handler, { passive: true, signal: controls.signal });
@@ -135,35 +135,10 @@ function initializePointer(gsap, cursor) {
     listen(button, 'pointerleave', () => { x(0); y(0); });
   });
 
-  if (cursor) {
-    const x = gsap.quickTo(cursor, 'x', { duration: 0.21, ease: 'power3.out' });
-    const y = gsap.quickTo(cursor, 'y', { duration: 0.21, ease: 'power3.out' });
-    const scale = gsap.quickTo(cursor, 'scale', { duration: 0.23, ease: 'power3.out' });
-    gsap.set(cursor, { xPercent: -50, yPercent: -50 });
-    let visible = false;
-    listen(document, 'pointermove', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      if (!visible) {
-        gsap.set(cursor, { x: event.clientX, y: event.clientY, opacity: 1 });
-        visible = true;
-      }
-      x(event.clientX);
-      y(event.clientY);
-      scale(event.target instanceof Element && event.target.closest('a, button, summary') ? 2.05 : 1);
-    });
-    const hide = () => {
-      gsap.set(cursor, { opacity: 0 });
-      visible = false;
-    };
-    listen(document.documentElement, 'pointerleave', hide);
-    listen(window, 'blur', hide);
-  }
-
   return () => controls.abort();
 }
 
 export default function MotionController() {
-  const cursor = useRef(null);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -193,7 +168,7 @@ export default function MotionController() {
           };
         });
         queries.add(motionAllowed + ' and (min-width: 921px) and (min-height: 740px)', () => pinTour(gsap, ScrollTrigger, lenis));
-        queries.add(motionAllowed + ' and ' + finePointer, () => initializePointer(gsap, cursor.current));
+        queries.add(motionAllowed + ' and ' + finePointer, () => initializePointer(gsap));
       })
       .catch(() => { queries?.revert(); });
     return () => {
@@ -202,12 +177,5 @@ export default function MotionController() {
     };
   }, [pathname]);
 
-  return createElement('span', {
-    ref: cursor,
-    'aria-hidden': 'true',
-    style: {
-      position: 'fixed', left: 0, top: 0, width: 10, height: 10, border: '1px solid #C4471B',
-      borderRadius: '50%', pointerEvents: 'none', zIndex: 50, opacity: 0
-    }
-  });
+  return null;
 }
